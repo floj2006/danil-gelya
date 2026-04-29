@@ -4,30 +4,38 @@ const schedule = [
   {
     time: "16:30",
     title: "Сбор гостей",
-    text: "Легкие закуски, первые объятия и время настроиться на праздник."
+    text: "Встречаемся, обнимаемся и настраиваемся на вечер в красивом кругу."
   },
   {
     time: "17:00",
     title: "Церемония",
-    text: "Самый трогательный момент дня и несколько важных слов."
+    text: "Скажем друг другу самое важное и будем рады видеть вас рядом."
   },
   {
     time: "18:00",
     title: "Праздничный ужин",
-    text: "Музыка, поздравления, танцы и уютная атмосфера для всех."
+    text: "Теплые слова, музыка, ужин и разговоры, которые хочется запомнить."
   },
   {
     time: "21:30",
     title: "Свадебный торт",
-    text: "Финальный сладкий акцент и продолжение вечера в теплом кругу."
+    text: "Сладкий финал официальной части и еще немного сияния этого дня."
   }
 ];
 
 const palette = ["#fff8f8", "#f6dce2", "#e9aebb", "#b85f75", "#6f1730"];
 const telegramFallbackUrl = "https://t.me/urlifeuselessugonnatilldie";
 
-function createRsvpMessage(guest, answer) {
-  return `Здравствуйте! ${guest}: ${answer} на свадьбе Данила и Ангелины 27 июля 2027.`;
+function createRsvpMessage(guest, answer, note = "") {
+  const lines = [
+    `Здравствуйте! ${guest}: ${answer} на свадьбе Данила и Ангелины 27 июля 2027.`
+  ];
+
+  if (note) {
+    lines.push(`Комментарий: ${note}`);
+  }
+
+  return lines.join("\n");
 }
 
 function useReveal() {
@@ -260,7 +268,7 @@ function Hero() {
       <div className="hero-media"></div>
       <div className="hero-shade"></div>
       <div className="hero-content">
-        <p className="eyebrow hero-kicker">Свадебное приглашение</p>
+        <p className="eyebrow hero-kicker">Приглашение на свадьбу</p>
         <h1 id="hero-title">
           <span className="name-line name-line-top">
             Данил <span className="ampersand">&</span>
@@ -270,10 +278,10 @@ function Hero() {
         <p className="hero-date">27 июля 2027</p>
         <div className="hero-actions">
           <a className="button button-light" href="#rsvp">
-            Подтвердить присутствие
+            Ответить на приглашение
           </a>
           <a className="button button-ghost" href="#schedule">
-            Смотреть программу
+            Программа дня
           </a>
         </div>
       </div>
@@ -289,14 +297,14 @@ function Intro() {
     <section className="intro section-grid" id="story">
       <div className="section-copy" data-reveal>
         <p className="eyebrow">Дорогие гости</p>
-        <h2>Мы будем счастливы разделить с вами этот день.</h2>
+        <h2>Будем счастливы видеть вас рядом в этот день.</h2>
         <p>
-          Приглашаем вас стать частью нашего праздника, где будет много света,
-          музыки, теплых слов и красивых моментов.
+          Мы собираем самых близких людей, чтобы вместе прожить вечер с музыкой,
+          теплом, улыбками и моментами, которые останутся с нами надолго.
         </p>
       </div>
       <div className="date-panel" data-reveal>
-        <span className="save">save the date</span>
+        <span className="save">сохраните дату</span>
         <div className="date-line">
           <strong>27</strong>
           <span>07</span>
@@ -330,10 +338,10 @@ function Ticker() {
       <div className="ticker-track">
         <span>Данил и Ангелина</span>
         <span>27.07.2027</span>
-        <span>love story</span>
+        <span>ждем вас</span>
         <span>Данил и Ангелина</span>
         <span>27.07.2027</span>
-        <span>love story</span>
+        <span>ждем вас</span>
       </div>
     </section>
   );
@@ -344,7 +352,7 @@ function Schedule({ timelineRef }) {
     <section className="schedule" id="schedule">
       <div className="section-heading" data-reveal>
         <p className="eyebrow">Программа дня</p>
-        <h2>Вечер, который хочется прожить красиво.</h2>
+        <h2>Все главное - в спокойном, красивом ритме.</h2>
       </div>
 
       <div className="timeline" data-timeline ref={timelineRef}>
@@ -368,23 +376,23 @@ function Details() {
     <section className="details section-grid">
       <div className="dress-code" data-reveal>
         <p className="eyebrow">Пожелания</p>
-        <h2>Будем рады бело-розовой палитре с бордовым акцентом.</h2>
+        <h2>Будем рады нежной палитре с бордовым акцентом.</h2>
         <div className="swatches" aria-label="Цветовая палитра">
           {palette.map((tone) => (
             <span style={{ "--tone": tone }} key={tone}></span>
           ))}
         </div>
         <p>
-          Пожалуйста, по возможности поддержите нежную гамму в образах. Главное
-          украшение вечера - ваше присутствие.
+          Если вам близка идея общего настроения, выбирайте белые, розовые,
+          пудровые и бордовые оттенки. А главное украшение вечера - вы.
         </p>
       </div>
 
       <div className="wish-list" data-reveal>
-        <h3>Небольшая просьба</h3>
+        <h3>О подарках</h3>
         <p>
-          Вместо цветов можно подарить бутылочку вина или вклад в наше свадебное
-          путешествие.
+          Если захотите порадовать нас без цветов, будем благодарны за бутылочку
+          вина или вклад в наше первое семейное путешествие.
         </p>
       </div>
     </section>
@@ -396,7 +404,7 @@ function Place() {
     <section className="place" id="place">
       <div className="place-photo" data-parallax="-0.08" aria-hidden="true"></div>
       <div className="place-content" data-reveal>
-        <p className="eyebrow">Локация</p>
+        <p className="eyebrow">Где встречаемся</p>
         <h2>Челябинск</h2>
         <p>ул. Карла Маркса, д. 131</p>
         <a
@@ -405,7 +413,7 @@ function Place() {
           target="_blank"
           rel="noreferrer"
         >
-          Открыть карту
+          Построить маршрут
         </a>
       </div>
     </section>
@@ -425,7 +433,8 @@ function Rsvp() {
     const formData = new FormData(event.currentTarget);
     const guest = formData.get("guest").trim();
     const answer = formData.get("answer");
-    const message = createRsvpMessage(guest, answer);
+    const noteText = String(formData.get("note") || "").trim();
+    const message = createRsvpMessage(guest, answer, noteText);
 
     try {
       const response = await fetch("/api/rsvp", {
@@ -433,24 +442,24 @@ function Rsvp() {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ guest, answer })
+        body: JSON.stringify({ guest, answer, note: noteText })
       });
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(result.message || "Telegram API request failed");
+        throw new Error(result.message || "Could not send invitation reply");
       }
 
       await navigator.clipboard.writeText(message);
-      setNote("Ответ отправлен в Telegram и скопирован на всякий случай.");
+      setNote("Спасибо! Мы получили ваш ответ и уже очень ждем встречи.");
       form.reset();
     } catch (error) {
       console.error(error);
       try {
         await navigator.clipboard.writeText(message);
-        setNote("Автоотправка не сработала. Ответ скопирован, можно отправить его в Telegram вручную.");
+        setNote("Не получилось отправить ответ автоматически. Текст скопирован, мы открыли чат для ручной отправки.");
       } catch {
-        setNote(`Автоотправка не сработала. Напишите в Telegram: ${message}`);
+        setNote(`Не получилось отправить ответ автоматически. Напишите нам: ${message}`);
       }
       window.open(telegramFallbackUrl, "_blank", "noopener,noreferrer");
     } finally {
@@ -461,10 +470,11 @@ function Rsvp() {
   return (
     <section className="rsvp" id="rsvp">
       <div className="rsvp-inner" data-reveal>
-        <p className="eyebrow">До встречи</p>
-        <h2>Пожалуйста, подтвердите присутствие до 1 июля.</h2>
+        <p className="eyebrow">Будете с нами?</p>
+        <h2>Пожалуйста, дайте знать до 1 июля.</h2>
         <p className="rsvp-copy">
-          Ответ уйдет организаторам в Telegram.
+          Так нам будет легче подготовить для каждого гостя место, бокал и
+          немного заботы.
         </p>
         <form className="rsvp-form" onSubmit={handleSubmit}>
           <label>
@@ -472,7 +482,7 @@ function Rsvp() {
             <input name="guest" type="text" placeholder="Например, Анна" required />
           </label>
           <label>
-            <span>Ответ</span>
+            <span>Ваш ответ</span>
             <select name="answer" required defaultValue="Буду с радостью">
               <option value="Буду с радостью">Буду с радостью</option>
               <option value="Буду с парой">Буду с парой</option>
@@ -481,8 +491,16 @@ function Rsvp() {
               </option>
             </select>
           </label>
+          <label className="form-field-wide">
+            <span>Пожелание или комментарий</span>
+            <textarea
+              name="note"
+              rows="3"
+              placeholder="Например, буду после 18:00 или хочу передать пару теплых слов"
+            ></textarea>
+          </label>
           <button className="button button-light" type="submit" disabled={isSending}>
-            {isSending ? "Отправляем..." : "Ответить в Telegram"}
+            {isSending ? "Отправляем..." : "Отправить ответ"}
           </button>
         </form>
         <p className="form-note" role="status">

@@ -23,14 +23,20 @@ async function readJsonBody(request) {
   return raw ? JSON.parse(raw) : {};
 }
 
-function createMessage(guest, answer) {
-  return [
+function createMessage(guest, answer, note = "") {
+  const lines = [
     "Новый ответ на свадьбу Данила и Ангелины",
     "",
     `Гость: ${guest}`,
     `Ответ: ${answer}`,
     "Дата: 27 июля 2027"
-  ].join("\n");
+  ];
+
+  if (note) {
+    lines.splice(4, 0, `Комментарий: ${note}`);
+  }
+
+  return lines.join("\n");
 }
 
 export default async function handler(request, response) {
@@ -64,6 +70,7 @@ export default async function handler(request, response) {
 
   const guest = String(payload.guest || "").trim().slice(0, 120);
   const answer = String(payload.answer || "").trim();
+  const note = String(payload.note || "").trim().slice(0, 500);
 
   if (!guest) {
     return response.status(400).json({ message: "Guest name is required" });
@@ -80,7 +87,7 @@ export default async function handler(request, response) {
     },
     body: JSON.stringify({
       chat_id: chatId,
-      text: createMessage(guest, answer),
+      text: createMessage(guest, answer, note),
       disable_web_page_preview: true
     })
   });
