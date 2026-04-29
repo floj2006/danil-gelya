@@ -24,19 +24,6 @@ const schedule = [
 ];
 
 const palette = ["#fff8f8", "#f6dce2", "#e9aebb", "#b85f75", "#6f1730"];
-const telegramFallbackUrl = "https://t.me/urlifeuselessugonnatilldie";
-
-function createRsvpMessage(guest, answer, note = "") {
-  const lines = [
-    `Здравствуйте! ${guest}: ${answer} на свадьбе Данила и Ангелины 27 июля 2027.`
-  ];
-
-  if (note) {
-    lines.push(`Комментарий: ${note}`);
-  }
-
-  return lines.join("\n");
-}
 
 function useReveal() {
   useEffect(() => {
@@ -434,7 +421,6 @@ function Rsvp() {
     const guest = formData.get("guest").trim();
     const answer = formData.get("answer");
     const noteText = String(formData.get("note") || "").trim();
-    const message = createRsvpMessage(guest, answer, noteText);
 
     try {
       const response = await fetch("/api/rsvp", {
@@ -450,18 +436,11 @@ function Rsvp() {
         throw new Error(result.message || "Could not send invitation reply");
       }
 
-      await navigator.clipboard.writeText(message);
       setNote("Спасибо! Мы получили ваш ответ и уже очень ждем встречи.");
       form.reset();
     } catch (error) {
       console.error(error);
-      try {
-        await navigator.clipboard.writeText(message);
-        setNote("Не получилось отправить ответ автоматически. Текст скопирован, мы открыли чат для ручной отправки.");
-      } catch {
-        setNote(`Не получилось отправить ответ автоматически. Напишите нам: ${message}`);
-      }
-      window.open(telegramFallbackUrl, "_blank", "noopener,noreferrer");
+      setNote("Не получилось отправить ответ. Пожалуйста, попробуйте еще раз чуть позже.");
     } finally {
       setIsSending(false);
     }
